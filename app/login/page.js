@@ -71,6 +71,8 @@ export default function Login() {
 
             if (response.ok) {
                 alert(data.message);
+                setIsRegistering(false);
+                setPassword("");
             }
             else {
                 alert(data.error);
@@ -92,7 +94,7 @@ export default function Login() {
             const data = await response.json();
 
             if(response.ok){
-                alert(data.message);
+                window.location.href = "/";
             }
             else {
                 alert(data.error);

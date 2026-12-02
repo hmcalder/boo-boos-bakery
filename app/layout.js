@@ -1,5 +1,7 @@
 import Link from "next/link";
 import "./globals.css";
+import LogoutButton from "./components/logoutButton";
+import {getCurrentUser} from "../lib/session";
 
 export const metadata = {
   title: "Boo Boo's Bakery",
@@ -7,7 +9,21 @@ export const metadata = {
 };
 
 
-export default function RootLayout({ children }) {  //shared page setup
+export default async function RootLayout({ children }) {  //shared page setup
+
+
+  //making it either say login OR logout. Not both 
+  const user = await getCurrentUser();
+
+  let accountLink;
+
+  if(user) {
+    accountLink = <LogoutButton />;
+  }
+
+  else{
+    accountLink = <Link href = "/login">Login</Link>
+  }
   return (
     <html lang="en">
       <body>
@@ -20,7 +36,7 @@ export default function RootLayout({ children }) {  //shared page setup
             <Link href="/gallery">Gallery</Link>
             <Link href="/order">Order</Link>
             <Link href="/my-orders">My Orders</Link>
-            <Link href="/login">Login</Link>
+            {accountLink}
           </nav>
         </header>
 

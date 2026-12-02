@@ -1,5 +1,6 @@
 import bcrypt from "bcrypt";
 import { pool } from "../../../lib/db";
+import {createSession} from "../../../lib/session";
 
 export async function POST(request) {
 
@@ -55,9 +56,19 @@ export async function POST(request) {
             }, { status: 401 });
         }
 
-        return Response.json({
-            message: "Login request received."
+        //create a session for the customer
+        const token = await createSession(user.id);
+
+        const response = Response.json({
+            message: "Login Successful!"
         });
+
+        response.headers.set(
+            "Set-Cookie",
+            `session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800${process.env.NODE_ENV === "production" ? "; Secure" : ""}`
+        );
+
+        return response;
     }
 
     catch (error) {
