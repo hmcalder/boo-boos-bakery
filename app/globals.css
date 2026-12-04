@@ -549,3 +549,335 @@ a.secondary {
     height: 280px;
   }
 }
+
+
+/* My Orders Page */
+
+#my-orders {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#orders-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.order-card {
+  background-color: #fff;
+  border: 2px solid #f8dce5;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.order-card h3 {
+  color: #964b69;
+  margin-bottom: 15px;
+}
+
+.order-card p {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  #orders-list {
+      grid-template-columns: 1fr;
+  }
+}
+
+/* Login and Registration Page */
+
+#login {
+  max-width: 450px;
+  margin: 40px auto;
+  padding: 35px;
+  background-color: white;
+  border: 2px solid #f8dce5;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+#login h2 {
+  color: #964b69;
+  margin-bottom: 20px;
+}
+
+#login form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#login input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dceef8;
+  border-radius: 8px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+#login form button {
+  padding: 12px;
+  background-color: #e9b5c8;
+  color: #473342;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+#login form button:hover {
+  background-color: #d994af;
+}
+
+#login > button {
+  margin-top: 20px;
+  padding: 10px 15px;
+  background-color: #dceef8;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+
+#login > button:hover {
+  background-color: #b8d8eb;
+}
+
+@media (max-width: 768px) {
+  #login {
+      margin: 20px auto;
+      padding: 25px;
+  }
+}
+
+
+/* Place an Order Page */
+
+#order {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 35px;
+  background-color: white;
+  border: 2px solid #f8dce5;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#order h2 {
+  color: #964b69;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+#order > p {
+  text-align: center;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+#order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#order-form label {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+#order-form input,
+#order-form select,
+#order-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dceef8;
+  border-radius: 8px;
+  background-color: #fff9fc;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  color: #475569;
+}
+
+#order-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+#order-form input:focus,
+#order-form select:focus,
+#order-form textarea:focus {
+  outline: 2px solid #b8d8eb;
+  border-color: #b8d8eb;
+}
+
+#order-form button {
+  background-color: #e9b5c8;
+  color: #473342;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 20px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#order-form button:hover {
+  background-color: #d994af;
+}
+
+@media (max-width: 768px) {
+  #order {
+      margin: 20px auto;
+      padding: 25px;
+  }
+}
+
+/* Footer Instagram Link */
+
+footer a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #964b69;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #d994af;
+  text-decoration: underline;
+}
+
+/* Logout Button Styling */
+
+nav button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: Georgia, serif;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+nav button:hover {
+  color: #964b69;
+  text-decoration: underline;
+}
+
+/* Admin Dashboard */
+
+#admin {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+#admin h2 {
+  color: #964b69;
+  text-align: center;
+}
+
+#admin-orders-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+  #admin-orders-list {
+      grid-template-columns: 1fr;
+  }
+}
+
+/* Admin Dashboard Header */
+
+#admin-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+#admin-header h2 {
+  color: #964b69;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+#admin-header > p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+#admin-summary {
+  background-color: #fff9fc;
+  border: 2px solid #f8dce5;
+  border-radius: 15px;
+  padding: 20px 35px;
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+#admin-summary h3 {
+  color: #964b69;
+  font-size: 36px;
+  margin-bottom: 5px;
+}
+
+#admin-summary p {
+  color: #777;
+  font-size: 15px;
+}
+
+/* Admin Order Status Controls */
+
+.order-status {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #f8dce5;
+}
+
+.order-status label {
+  color: #964b69;
+  font-weight: bold;
+}
+
+.order-status select {
+  padding: 10px;
+  border: 1px solid #dceef8;
+  border-radius: 8px;
+  background-color: #fff9fc;
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+
+.order-status button {
+  padding: 12px;
+  background-color: #e9b5c8;
+  color: #473342;
+  border: none;
+  border-radius: 8px;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.order-status button:hover {
+  background-color: #d994af;
+}
