@@ -31,6 +31,37 @@ export default function OrderStatus({ orderId, currentStatus }) {
             alert("Something went wrong. Please try again.");
         }
     }
+
+    async function handleDelete() {
+
+        // Ask Lexi to confirm before deleting
+        const confirmed = window.confirm(
+            "Are you sure you want to permanently delete this order?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/orders/${orderId}`, {
+                method: "DELETE"
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert(data.message);
+                window.location.reload();
+            }
+            else {
+                alert(data.error);
+            }
+        }
+        catch (error) {
+            alert("Something went wrong. Please try again.");
+        }
+    }
     return (
         <div className="order-status">
             <label htmlFor={`status-${orderId}`}>
@@ -50,6 +81,14 @@ export default function OrderStatus({ orderId, currentStatus }) {
 
             <button type="button" onClick={handleSave}>
                 Save Status
+            </button>
+
+            <button
+                type="button"
+                className="delete-order-button"
+                onClick={handleDelete}
+            >
+                Delete Order
             </button>
         </div>
     );

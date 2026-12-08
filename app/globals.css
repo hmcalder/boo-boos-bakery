@@ -881,3 +881,15 @@ nav button:hover {
 .order-status button:hover {
   background-color: #d994af;
 }
+
+/* Delete Order Button */
+
+.order-status .delete-order-button {
+  background-color: #f5d0d0;
+  color: #9b3030;
+  border: 1px solid #e9aaaa;
+}
+
+.order-status .delete-order-button:hover {
+  background-color: #e9aaaa;
+}

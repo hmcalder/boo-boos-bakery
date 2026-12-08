@@ -77,3 +77,53 @@ export async function PUT(request, { params }) {
         }, { status: 500 });
     }
 }
+
+export async function DELETE(request, { params }) {
+    try {
+        const user = await getCurrentUser();
+
+        // Only administrators can delete orders
+        if (!user || user.role !== "admin") {
+            return Response.json({
+                error: "You do not have permission to delete orders."
+            }, { status: 403 });
+        }
+
+        // Get the order ID from the URL
+        const { id } = await params;
+
+        // Validate the order ID
+        if (!Number.isSafeInteger(Number(id)) || Number(id) < 1) {
+            return Response.json({
+                error: "Invalid order ID."
+            }, { status: 400 });
+        }
+
+        // Delete the selected order from Neon
+        const result = await pool.query(
+            `DELETE FROM orders
+             WHERE id = $1
+             RETURNING *`,
+            [Number(id)]
+        );
+
+        // Check whether the order exists
+        if (result.rows.length === 0) {
+            return Response.json({
+                error: "Order not found."
+            }, { status: 404 });
+        }
+
+        // Return a success message
+        return Response.json({
+            message: "Order deleted successfully!"
+        });
+
+    }
+    catch (error) {
+        return Response.json({
+            error: "Something went wrong. Please try again."
+        }, { status: 500 });
+    }
+}
+

@@ -122,3 +122,48 @@ export async function POST(request) {
         }, { status: 500 });
     }
 }
+
+
+export async function GET() {
+    try {
+        const user = await getCurrentUser();
+
+        // Require login
+        if (!user) {
+            return Response.json({
+                error: "Please log in to view orders."
+            }, { status: 401 });
+        }
+
+        let result;
+
+        // Admin can retrieve all orders
+        if (user.role === "admin") {
+            result = await pool.query(
+                `SELECT orders.*, users.name, users.email
+                 FROM orders
+                 JOIN users ON orders.user_id = users.id
+                 ORDER BY orders.id DESC`
+            );
+        }
+        else {
+            // Customers can only retrieve their own orders
+            result = await pool.query(
+                `SELECT * FROM orders
+                 WHERE user_id = $1
+                 ORDER BY id DESC`,
+                [user.id]
+            );
+        }
+
+        return Response.json({
+            orders: result.rows
+        });
+
+    }
+    catch (error) {
+        return Response.json({
+            error: "Something went wrong. Please try again."
+        }, { status: 500 });
+    }
+}
