@@ -49,3 +49,8 @@ If I had more time to work on this project, I would make it so that an email wou
 I would also organize her order cards so that all of the categories would show up together and a designated section. 
 
 Adding a payment option to the website is also something that I hope to eventually add as an option for the costumers. That way my sister does not have to manually keep track of who has paid and who has not. 
+
+
+## AI Acknowledgement 
+
+Throughout the project, I used ChatGPT with useful naming assistance, debugging and file organization. I also used it to generate xcolors for my CSS page. 
