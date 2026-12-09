@@ -53,4 +53,4 @@ Adding a payment option to the website is also something that I hope to eventual
 
 ## AI Acknowledgement 
 
-Throughout the project, I used ChatGPT with useful naming assistance, debugging and file organization. I also used it to generate xcolors for my CSS page. 
+Throughout the project, I used ChatGPT with useful naming assistance, debugging and file organization. I also used it to generate colors for my CSS page. 
