@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Boo Boo's Bakery 
 
-## Getting Started
+## Setup instructions
 
-First, run the development server:
+1. Clone the GitHub Repository
+2. Open this project in your personal VS Code. 
+3. Install dependencies (Next.js): npm install
+4. Create a .env file that is in the root directory.
+5. Add the DATABASE_URL variable with the Neon PostgreSQL connection string. 
+6. Start the server: npm run dev
+7. open http://localhost:3000 in your browser to view the page. 
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployed URL 
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+coming soon
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## Design Choices 
 
-To learn more about Next.js, take a look at the following resources:
+I chose Next.js for this project because it allows me to build the frontend as well as the backend within one project. For the websites pages and interactive featers, I used React. Next.js was also used for API routes to handle the cosumers orders, authentication, and order manegment. 
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+I used PostgreSQL with Neon to store the costomer accounts, login sessions, bakery gallery photo information, and customer orders. All of this information was put into seperate tables to be easily accessed and managed.  
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+For the design of the website, I met with my sister and she explained how she wanted the pages laid out and which colors she uses in her bakery. She chose light blues, light pinks, and a bubbly design to reflect her bakery's style.
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Challenges
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+One challenge that I came across while developing this website was implementing authentication to users. I had to figure out how to allow customers to register, log in, and log out while keeping trach of their session. How I managed this was by creating API routes for authentication as well as using a sessions table in PostgreSQL. One extra thing that I did was make it so that only my sister could access the Admin Dashboard.
+
+Connecting the frontend to the backend and databse was another thing that I struggled with. Costumers are able to log into their account and see their previous orders as well as the progress made on them. 
+
+I thoroughly tested the connections between the frontend, backend, and PostreSQL tables to make sure that the aplication was working correctly. 
+
+
+## Learning Outcomes 
+
+coming soon 
+
+## Future Work 
+
+If I had more time to work on this project, I would make it so that an email would be sent to the costumer as well as my sister when an order was placed. With how the website is currently designed, my sister has to manually check her orders to see if a new order has been placed. 
+
+I would also organize her order cards so that all of the categories would show up together and a designated section. 
+
+Adding a payment option to the website is also something that I hope to eventually add as an option for the costumers. That way my sister does not have to manually keep track of who has paid and who has not. 
