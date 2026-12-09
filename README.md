@@ -13,7 +13,7 @@
 
 ## Deployed URL 
 
-coming soon
+https://boo-boos-bakery.onrender.com/
 
 
 ## Design Choices 
@@ -36,7 +36,11 @@ I thoroughly tested the connections between the frontend, backend, and PostreSQL
 
 ## Learning Outcomes 
 
-coming soon 
+While completed this project, I learned more about the differences about fronend, backend and databses and how they work together to make a full- stack website. Specifically, how the frontend and backend parts to a website can call and alter a databse with SQL. 
+
+I learned more about React, API routes, PostgreSQL, and built my first full stack-application using Next.js, which runs on Node.js. I also learned how to create a login and track sessions using a database. I also learned how to check to see who is logged in allowig me to create a page just for the administrators. 
+
+This project also gave me more experience deploying my project on Render and allowing it to be accessed by other people. 
 
 ## Future Work 
 
